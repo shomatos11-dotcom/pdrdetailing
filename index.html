@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDR Detailing — Безупречный вид вашего авто</title>
+    <style>
+        :root {
+            --bg: #f8f9fa;
+            --hero-start: #232730;
+            --hero-end: #17191e;
+            --accent: #d6b14d;
+            --highlight: #fffb00;
+            --text: #1a1a1a;
+            --muted: #6f6f6f;
+            --container: 1400px;
+            --gap-lg: 60px;
+            --gap-md: 28px;
+            --gap-sm: 16px;
+            --radius: 16px;
+            --card-shadow: 0 12px 36px rgba(0, 0, 0, 0.06);
+        }
+
+        /* Сброс базовых стилей */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            font-size: 16px;
+            line-height: 1.6;
+        }
+
+        /* --- ВЕРХНИЙ ТЕМНЫЙ БЛОК (HERO SECTION) --- */
+        .hero-section {
+            background: linear-gradient(180deg, #232730 0%, #17191e 100%);
+            color: #ffffff;
+            padding: 40px 60px 120px 60px;
+            border-bottom-left-radius: 24px;
+            border-bottom-right-radius: 24px;
+            position: relative;
+            max-width: 1400px;
+            margin: 0 auto;
+            background-image: url('./image copy.png');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        /* Навигационная панель */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            gap: 20px;
+        }
+
+        .logo {
+            font-weight: 800;
+            font-size: 18px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        nav a {
+            color: rgba(255, 255, 255, 0.9);
+            text-decoration: none;
+            margin-right: 28px;
+            font-size: 15px;
+            transition: color 0.18s ease;
+        }
+
+        .nav-toggle {
+            display: none;
+            background: transparent;
+            border: none;
+            color: white;
+            font-size: 20px;
+            width: 44px;
+            height: 44px;
+            border-radius: 10px;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        .main-nav {
+            display: flex;
+            align-items: center;
+            gap: 8px
+        }
+
+        nav a:hover {
+            color: #ffffff;
+        }
+
+        .btn-contact {
+            background-color: #fffb00;
+            color: #000000;
+            padding: 10px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            transition: opacity 0.3s;
+        }
+
+        .btn-contact:hover {
+            opacity: 0.9;
+        }
+
+        /* Главный контент Hero */
+        .hero-content {
+            margin-top: 100px;
+            max-width: 720px;
+            position: relative;
+            z-index: 2;
+            padding-right: 12px;
+        }
+
+        .hero-tagline {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: rgba(255, 255, 255, 0.5);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .hero-tagline::before {
+            content: "";
+            display: inline-block;
+            width: 2px;
+            height: 12px;
+            background-color: #fffb00;
+        }
+
+        .hero-content h1 {
+            font-size: clamp(28px, 4.6vw, 48px);
+            font-weight: 800;
+            line-height: 1.05;
+            text-transform: uppercase;
+            letter-spacing: -0.8px;
+            margin-bottom: 25px;
+            padding-bottom: 150px;
+            color: rgba(255, 255, 255, 0.788);
+        }
+
+        /* Заглушка под изображение машины на заднем плане */
+        .hero-car-bg {
+            position: absolute;
+            right: 40px;
+            bottom: 120px;
+            width: 50%;
+            height: 300px;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 16px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: rgba(255, 255, 255, 0.2);
+            border: 1px dashed rgba(255, 255, 255, 0.1);
+        }
+
+        /* Строка мини-статистики внизу темного блока */
+        .hero-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 60px;
+            margin-top: 140px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 90px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .stat-item h4 {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            font-weight: 700;
+            gap: 8px;
+        }
+
+        .stat-item h4::before {
+            content: "";
+            width: 1px;
+            height: 10px;
+            background-color: #fffb00;
+        }
+
+        .stat-item p {
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.6);
+            line-height: 1.5;
+            font-weight: 540;
+        }
+
+        /* --- СВЕТЛЫЙ БЛОК О КОМПАНИИ (ABOUT SECTION) --- */
+        .about-section {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 140px 60px;
+            background-color: #ffffff;
+        }
+
+        .about-title {
+            font-size: clamp(22px, 3.6vw, 38px);
+            font-weight: 700;
+            line-height: 1.18;
+            text-transform: uppercase;
+            max-width: 900px;
+            margin-bottom: 22px;
+            letter-spacing: -0.8px;
+        }
+
+        .about-subtitle {
+            font-size: 16px;
+            color: #666;
+            margin-bottom: 60px;
+        }
+
+        /* Сетка белых карточек с мягкой тенью */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: var(--gap-md);
+        }
+
+        .benefit-card {
+            background: #ffffff;
+            padding: 40px 30px;
+            border-radius: var(--radius);
+            box-shadow: var(--card-shadow);
+            border: 1px solid #f0f0f0;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 260px;
+            transition: transform .28s ease, box-shadow .28s ease;
+        }
+
+        .card-title {
+            font-size: 13px;
+            text-transform: uppercase;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .card-title::before {
+            content: "";
+            width: 2px;
+            height: 12px;
+            background-color: #232730;
+        }
+
+        .card-desc {
+            font-size: 13px;
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* --- БЛОК УСЛУГ (SERVICES SECTION) --- */
+        .services-section {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 80px 60px 140px 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            border-top: 1px solid #eeeeee;
+        }
+
+        .services-header .tag {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #888;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .services-header h2 {
+            font-size: 36px;
+            font-weight: 700;
+            text-transform: uppercase;
+            line-height: 1.1;
+        }
+
+        .btn-all-services {
+            background-color: #f1f3f5;
+            color: #1a1a1a;
+            padding: 12px 24px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            transition: background-color 0.3s;
+        }
+
+        .btn-all-services:hover {
+            background-color: #e2e6ea;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: var(--gap-md);
+            margin-top: 60px;
+            max-width: var(--container);
+            background: white;
+            margin: 0 auto;
+            padding: 80px 60px;
+        }
+
+        .feature-card {
+            background: #ffffff;
+            border: 1px solid #f0f0f0;
+            border-radius: 24px;
+            padding: 40px;
+            transition: transform .28s ease, box-shadow .28s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            border-color: #d6b14d;
+            cursor: pointer;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.08);
+        }
+
+        .benefit-card:hover {
+            transform: translateY(-5px);
+            border-color: #d6b14d;
+            cursor: pointer;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.08);
+        }
+
+        .feature-card h3 {
+            font-size: 18px;
+            font-weight: 700;
+            color: #111;
+            margin-bottom: 25px;
+            position: relative;
+            padding-left: 14px;
+        }
+
+        .feature-card h3::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 3px;
+            width: 3px;
+            height: 18px;
+            background: #d6b14d;
+            border-radius: 10px;
+        }
+
+        .feature-card p {
+            color: #666;
+            line-height: 1.8;
+            font-size: 15px;
+            margin-bottom: 25px;
+        }
+
+        .feature-card a {
+            text-decoration: none;
+            color: #111;
+            font-weight: 600;
+            transition: .3s;
+        }
+
+        .feature-card a:hover {
+            color: #d6b14d;
+        }
+
+        @media (max-width: 768px) {
+            .services {
+                padding: 50px 15px;
+            }
+
+            .card {
+                width: 100%;
+                max-width: 380px;
+            }
+        }
+
+        /* Адаптивность под мобильные устройства */
+        @media (max-width: 1024px) {
+            .cards-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .hero-car-bg {
+                display: none;
+            }
+        }
+
+        @media (max-width: 1200px) {
+            .hero-content {
+                max-width: 600px;
+                margin-top: 80px;
+            }
+
+            .hero-car-bg {
+                right: 20px;
+                bottom: 80px;
+                width: 45%;
+                height: 240px;
+            }
+
+            .hero-stats {
+                margin-top: 110px;
+                gap: 40px;
+                padding-top: 60px;
+            }
+
+            .services-header {
+                padding-top: 240px;
+            }
+        }
+
+        @media (max-width: 1024px) {
+            .hero-content h1 {
+                font-size: 40px;
+            }
+
+            .services-header {
+                padding-top: 140px;
+            }
+        }
+
+        @media (max-width: 768px) {
+
+            .hero-section {
+                padding: 40px 24px 60px 24px;
+            }
+
+            .nav-toggle {
+                display: flex
+            }
+
+            .main-nav {
+                display: none
+            }
+
+            body.nav-open .main-nav {
+                display: flex;
+                position: fixed;
+                inset: 0;
+                background: rgba(0, 0, 0, 0.92);
+                backdrop-filter: blur(8px);
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                gap: 24px;
+                padding: 40px 20px;
+                z-index: 10010;
+            }
+
+            .main-nav a {
+                color: white;
+                padding: 14px 22px;
+                border-radius: 12px;
+                font-size: 20px;
+                background: rgba(255, 255, 255, 0.04);
+                width: 100%;
+                max-width: 380px;
+                text-align: center
+            }
+
+            .nav-close {
+                display: none;
+                position: absolute;
+                top: 18px;
+                right: 18px;
+                width: 44px;
+                height: 44px;
+                border: none;
+                border-radius: 10px;
+                background: transparent;
+                color: white;
+                font-size: 20px;
+                align-items: center;
+                justify-content: center;
+                cursor: pointer
+            }
+
+            body.nav-open .nav-close {
+                display: flex
+            }
+
+            header {
+                flex-direction: column;
+                gap: 18px;
+                text-align: center;
+            }
+
+            nav {
+                margin-right: 0;
+            }
+
+            .hero-content h1 {
+                font-size: 26px;
+                -color: #ffffffa9;
+            }
+
+            .hero-stats {
+                grid-template-columns: 1fr;
+                gap: 18px;
+                margin-top: 60px;
+                padding-top: 40px;
+            }
+
+            .about-title {
+                font-size: 24px;
+            }
+
+            .cards-grid {
+                grid-template-columns: 1fr;
+                gap: 18px;
+            }
+
+            .services-section {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 24px;
+                padding: 60px 24px 80px 24px;
+            }
+
+            .feature-card {
+                padding: 32px;
+            }
+
+            .contact-card {
+                padding: 36px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-content h1 {
+                font-size: 20px;
+                line-height: 1.15;
+            }
+
+            .hero-tagline {
+                font-size: 11px;
+            }
+
+            .services-header h2 {
+                font-size: 24px;
+                line-height: 1.05;
+            }
+
+            .feature-card {
+                padding: 18px;
+            }
+
+            .cards-grid {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+
+            nav a {
+                margin-right: 12px;
+                font-size: 13px;
+            }
+
+            .btn-contact {
+                padding: 8px 12px;
+                font-size: 13px;
+            }
+
+            .contact-card {
+                width: 94%;
+                max-width: 420px;
+                padding: 26px;
+            }
+        }
+
+        .contact-modal {
+            position: fixed;
+            inset: 0;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            background: rgba(0, 0, 0, .82);
+            backdrop-filter: blur(14px);
+            z-index: 9999
+        }
+
+        .contact-card {
+            width: 90%;
+            max-width: 520px;
+            position: relative;
+            background: rgba(23, 25, 30, .75);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, .08);
+            border-radius: 28px;
+            padding: 48px;
+            color: white;
+            box-shadow: 0 30px 100px rgba(0, 0, 0, .6), 0 0 40px rgba(255, 251, 0, .08);
+            overflow: hidden;
+            animation: cardOpen .35s ease
+        }
+
+        .contact-card:before {
+            content: "";
+            position: absolute;
+            top: -100px;
+            right: -100px;
+            width: 250px;
+            height: 250px;
+            background: #fffb00;
+            opacity: .08;
+            border-radius: 50%;
+            filter: blur(80px)
+        }
+
+        .contact-tag {
+            display: inline-block;
+            color: #fffb00;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            margin-bottom: 12px
+        }
+
+        .contact-links,
+        .phones {
+            display: flex;
+            flex-direction: column;
+            gap: 14px
+        }
+
+        .services-header {
+            max-width: var(--container);
+            margin: 0 auto;
+            padding: 40px;
+            background: white;
+            padding-top: 255px;
+        }
+
+        .services-header span {
+            display: inline-block;
+            color: #d6b14d;
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            margin-bottom: 20px;
+        }
+
+        .services-header h2 {
+            font-size: clamp(40px, 6vw, 72px);
+            line-height: 1.05;
+            font-weight: 800;
+            color: #111;
+            margin-bottom: 25px;
+            text-transform: uppercase;
+        }
+
+        .services-header p {
+            max-width: 700px;
+            font-size: 18px;
+            line-height: 1.8;
+            color: #6f6f6f;
+        }
+
+        .contact-links a,
+        .phone-item {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 16px;
+            border-radius: 18px;
+            background: rgba(255, 255, 255, .04);
+            border: 1px solid rgba(255, 255, 255, .05);
+            text-decoration: none;
+            color: white
+        }
+
+        .icon-box {
+            width: 58px;
+            height: 58px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 16px;
+            background: rgba(255, 251, 0, .08);
+            color: #fffb00;
+            font-size: 24px
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 18px;
+            right: 18px;
+            width: 42px;
+            height: 42px;
+            border: none;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, .05);
+            color: white;
+            cursor: pointer
+        }
+
+        .phones {
+            margin-top: 22px;
+            padding-top: 22px;
+            border-top: 1px solid rgba(255, 255, 255, .08)
+        }
+
+        @keyframes cardOpen {
+            from {
+                opacity: 0;
+                transform: translateY(30px) scale(.94)
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1)
+            }
+        }
+
+        /* Final tweaks for very narrow screens (<=420px) */
+        @media (max-width: 420px) {
+
+            html,
+            body {
+                max-width: 100%;
+                overflow-x: hidden
+            }
+
+            .main-nav a {
+                width: 100%;
+                max-width: calc(100% - 40px);
+                box-sizing: border-box
+            }
+
+            .main-nav {
+                padding: 18px
+            }
+
+            .services-header,
+            .about-section,
+            .features,
+            .hero-section {
+                padding-left: 12px;
+                padding-right: 12px
+            }
+
+            .services-header {
+                padding-top: 60px
+            }
+
+            .services-header p {
+                max-width: 100%
+            }
+
+            .hero-content h1 {
+                font-size: 18px
+            }
+
+            .services-header h2 {
+                font-size: 20px
+            }
+
+            .contact-card {
+                max-width: 92%
+            }
+
+            .main-nav {
+                inset: 0
+            }
+        }
+    </style>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+
+<body>
+
+    <div class="hero-section">
+        <header>
+            <div class="logo">PDR Detailing</div>
+            <button class="nav-toggle" id="navToggle" aria-label="Открыть меню"><i
+                    class="fa-solid fa-bars"></i></button>
+            <nav class="main-nav" role="navigation" aria-label="Главное меню">
+                <button class="nav-close" id="navClose" aria-label="Закрыть меню"><i
+                        class="fa-solid fa-xmark"></i></button>
+                <a href="#services">Услуги</a>
+                <a href="#about">О нас</a>
+            </nav>
+            <a href="#" class="btn-contact" id="contactBtn">Связаться с нами</a>
+        </header>
+
+        <div class="hero-content">
+            <div class="hero-tagline">Профессиональный уход и реставрация</div>
+            <h1>Исключительный сервис для каждого автомобиля</h1>
+        </div>
+
+        <div class="hero-stats">
+            <div class="stat-item">
+                <h4>Многолетний опыт</h4>
+                <p>Годы безупречной практики в сфере беспокрасочного удаления вмятин и детейлинга премиум-класса.</p>
+            </div>
+            <div class="stat-item">
+                <h4>Сотни обслуженных авто</h4>
+                <p>От аккуратного устранения мелких парковочных вмятин до комплексной детейлинг-подготовки эксклюзивных
+                    проектов.</p>
+            </div>
+            <div class="stat-item">
+                <h4>Сертифицированные мастера</h4>
+                <p>Наша команда использует только высокоточное импортное оборудование и проверенную премиальную
+                    автохимию.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="about-section" id="about">
+        <h2 class="about-title">От локального ремонта до безупречного премиального облика — PDR Detailing построен на
+            мастерстве, педантичности и честном отношении к каждому клиенту.</h2>
+        <p class="about-subtitle">Познакомьтесь с принципами, благодаря которым нам доверяют свои автомобили.</p>
+
+        <div class="cards-grid">
+            <div class="benefit-card">
+                <div class="card-title">Точность PDR</div>
+                <p class="card-desc">Каждая вмятина прорабатывается с ювелирной точностью под специализированными
+                    лампами. Возвращаем металлу заводскую форму без покраски.</p>
+            </div>
+            <div class="benefit-card">
+                <div class="card-title">Долговечный результат</div>
+                <p class="card-desc">Мы работаем на совесть — защитные составы, керамика и полировка выполняются строго
+                    по технологии с соблюдением всех этапов выдержки.</p>
+            </div>
+            <div class="benefit-card">
+                <div class="card-title">Прозрачный сервис</div>
+                <p class="card-desc">Никаких скрытых накруток. Сразу называем честную стоимость работы по фото или при
+                    осмотре, аргументируя каждый этап ремонта.</p>
+            </div>
+            <div class="benefit-card">
+                <div class="card-title">Внимание к деталям</div>
+                <p class="card-desc">Студия создана людьми, которые искренне любят автомобили. Мы гарантируем аккуратное
+                    отношение к интерьеру и экстерьеру вашего авто.</p>
+            </div>
+        </div>
+    </div>
+
+    <section class="services-header">
+        <span>НАШИ УСЛУГИ</span>
+
+        <h2>
+            ПРОФЕССИОНАЛЬНЫЙ УХОД,
+            РЕМОНТ И ЗАЩИТА АВТОМОБИЛЕЙ
+            ЛЮБОГО КЛАССА
+        </h2>
+
+        <p>
+            Мы предлагаем полный спектр услуг по восстановлению,
+            защите и улучшению вашего автомобиля. От удаления
+            вмятин без покраски до кузовного ремонта и нанесения
+            защитных покрытий — каждая работа выполняется с
+            максимальным вниманием к деталям и высоким стандартам качества.
+        </p>
+    </section>
+    <section class="features" id="services">
+        <div class="feature-card">
+            <h3>РЕМОНТ ВМЯТИН PDR</h3>
+            <p>
+                Удаление вмятин без покраски с сохранением заводского
+                лакокрасочного покрытия автомобиля.
+            </p>
+        </div>
+
+        <div class="feature-card">
+            <h3>ПОЛИРОВКА CERAMICA</h3>
+            <p>
+                Профессиональная полировка кузова и нанесение
+                керамического защитного покрытия.
+            </p>
+        </div>
+
+        <div class="feature-card">
+            <h3>ТОНИРОВКА И БРОНЕПЛЁНКА</h3>
+            <p>
+                Защита кузова и оптики от сколов, царапин
+                и воздействия окружающей среды.
+            </p>
+        </div>
+
+        <div class="feature-card">
+            <h3>КУЗОВНОЙ РЕМОНТ</h3>
+            <p>
+                Восстановление геометрии кузова и ремонт
+                повреждений любой сложности.
+            </p>
+        </div>
+    </section>
+
+
+    <div class="contact-modal" id="contactModal">
+        <div class="contact-card">
+            <button class="close-btn" id="closeModal"><i class="fa-solid fa-xmark"></i></button>
+            <span class="contact-tag">КОНТАКТЫ</span>
+            <h4>Выберите удобный способ связаться с нашей студией</h4>
+            <div class="contact-links">
+                <a href="https://www.instagram.com/pdr_detailing__/" target="_blank"><span class="icon-box"><i
+                            class="fa-brands fa-instagram"></i></span>
+                    <div><strong>Instagram</strong></div>
+                </a>
+                <a href="https://t.me/@pdrdetailing" target="_blank"><span class="icon-box"><i
+                            class="fa-brands fa-telegram"></i></span>
+                    <div><strong>Telegram</strong></div>
+                </a>
+            </div>
+            <div class="phones">
+                <div class="phone-item"><span class="icon-box"><i class="fa-solid fa-phone"></i></span>
+                    <div><strong>Основной номер</strong><small>+998 94 604 77 70</small></div>
+                </div>
+                <div class="phone-item"><span class="icon-box"><i class="fa-solid fa-phone"></i></span>
+                    <div><strong>Дополнительный номер</strong><small>+998 93 389 25 25</small></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script>
+        const modal = document.getElementById('contactModal');
+        document.getElementById('contactBtn').onclick = (e) => { e.preventDefault(); modal.style.display = 'flex'; };
+        document.getElementById('closeModal').onclick = () => modal.style.display = 'none';
+        modal.onclick = (e) => { if (e.target === modal) modal.style.display = 'none'; };
+
+        // Mobile nav toggle
+        const navToggle = document.getElementById('navToggle');
+        navToggle && navToggle.addEventListener('click', () => {
+            document.body.classList.toggle('nav-open');
+        });
+
+        // Nav close button
+        const navClose = document.getElementById('navClose');
+        navClose && navClose.addEventListener('click', () => document.body.classList.remove('nav-open'));
+
+        // Close nav when clicking a link
+        document.querySelectorAll('.main-nav a').forEach(a => a.addEventListener('click', () => document.body.classList.remove('nav-open')));
+
+        // Close on Escape
+        document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { document.body.classList.remove('nav-open'); modal.style.display = 'none' } });
+    </script>
+</body>
+
+</html>
